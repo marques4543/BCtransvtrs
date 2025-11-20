@@ -1,0 +1,754 @@
+/* Reset e Configurações Gerais */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-color: #1e3c72;
+    --secondary-color: #2a5298;
+    --success-color: #28a745;
+    --warning-color: #ffc107;
+    --danger-color: #dc3545;
+    --light-color: #f8f9fa;
+    --dark-color: #343a40;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    min-height: 100vh;
+    padding: 20px;
+    color: #333;
+    line-height: 1.6;
+}
+
+/* Tela de Login */
+.login-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    min-height: 50vh; /* MUDE height: 100% para min-height: 100vh */
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    padding: 0px; /* ADICIONE padding */
+    overflow-y: auto; /* ADICIONE scroll se necessário */
+}
+
+.login-container {
+    background: white;
+    padding: 10px; /* REDUZA de 100px para 40px */
+    border-radius: 10px; /* REDUZA de 100px para 20px */
+    box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+    width: 100%;
+    max-width: 450px;
+    text-align: center;
+    margin: 0px 0; /* ADICIONE margem vertical */
+}
+
+.login-header h1 {
+    color: var(--primary-color);
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+}
+
+.login-header p {
+    color: #666;
+    margin-bottom: 30px;
+}
+
+.btn-login {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: white;
+    padding: 15px 30px;
+    border: none;
+    border-radius: 10px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    width: 100%;
+}
+
+.btn-login:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(30, 60, 114, 0.4);
+}
+
+.demo-accounts {
+    margin-top: 30px;
+    padding: 20px;
+    background: var(--light-color);
+    border-radius: 10px;
+    text-align: left;
+}
+
+.demo-accounts h4 {
+    color: var(--primary-color);
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.account-list div {
+    padding: 8px 0;
+    border-bottom: 1px solid #ddd;
+    font-size: 0.9rem;
+}
+
+.account-list div:last-child {
+    border-bottom: none;
+}
+
+/* Layout Principal */
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+header {
+    background: white;
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 30px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    position: relative;
+}
+
+.user-info {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.user-details {
+    text-align: right;
+}
+
+.user-name {
+    display: block;
+    font-weight: bold;
+    color: var(--primary-color);
+}
+
+.user-role {
+    display: block;
+    font-size: 0.8rem;
+    color: #666;
+    background: var(--light-color);
+    padding: 2px 8px;
+    border-radius: 12px;
+}
+
+.btn-logout {
+    background: var(--danger-color);
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.8rem;
+}
+
+.header-main {
+    text-align: center;
+}
+
+.header-main h1 {
+    font-size: 2.2rem;
+    margin-bottom: 10px;
+    color: #1e3c72;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.header-main p {
+    color: rgba(255,255,255,0.9);
+    font-size: 1.1rem;
+}
+
+/* Grid do Aplicativo */
+.app-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 25px;
+    background: white;
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+.form-section, .turno-section, .relatorios-section {
+    padding: 20px;
+}
+
+.form-section {
+    border-right: 2px solid #f0f0f0;
+}
+
+.turno-section {
+    border-right: 2px solid #f0f0f0;
+}
+
+/* Seções e Títulos */
+h2 {
+    color: var(--primary-color);
+    margin-bottom: 20px;
+    font-size: 1.4rem;
+    border-bottom: 3px solid var(--primary-color);
+    padding-bottom: 10px;
+}
+
+h3 {
+    color: var(--secondary-color);
+    margin-bottom: 15px;
+    font-size: 1.2rem;
+}
+
+/* Formulários */
+.form-group {
+    margin-bottom: 06px;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #555;
+    font-size: 0.9rem;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    font-size: 14px;
+    transition: all 0.3s;
+    font-family: inherit;
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(30, 60, 114, 0.1);
+}
+
+textarea {
+    height: 80px;
+    resize: vertical;
+    min-height: 80px;
+}
+
+/* Botões */
+button {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: white;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.3s;
+    width: 100%;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(30, 60, 114, 0.3);
+}
+
+.btn-secondary {
+    background: linear-gradient(135deg, #6c757d, #495057);
+}
+
+.btn-admin {
+    background: linear-gradient(135deg, #28a745, #20c997);
+    margin-bottom: 10px;
+}
+
+.btn-limpar {
+    background: linear-gradient(135deg, #6c757d, #495057);
+    width: auto !important;
+    padding: 10px 20px !important;
+}
+
+/* Cards de Turno */
+.turno-card {
+    background: var(--light-color);
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 25px;
+    border-left: 5px solid var(--primary-color);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    transition: transform 0.2s;
+}
+
+.turno-card:hover {
+    transform: translateY(-2px);
+}
+
+.data-hora-atual {
+    background: #e3f2fd;
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    text-align: center;
+    font-size: 0.9rem;
+    border: 1px solid #bbdefb;
+    font-weight: 600;
+}
+
+/* Seleção de Viatura */
+.viatura-selecao {
+    background: #e3f2fd;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+    border: 1px solid #bbdefb;
+}
+
+.viatura-selecao select {
+    margin-bottom: 15px;
+}
+
+/* Informações do Turno */
+.info-turno {
+    background: #e8f5e8;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    font-size: 0.9rem;
+    border: 1px solid #d4edda;
+}
+
+.info-turno p {
+    margin-bottom: 8px;
+    padding: 5px 0;
+}
+
+/* Estatísticas */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.stat-card {
+    background: var(--light-color);
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    border-top: 5px solid var(--primary-color);
+    transition: transform 0.2s;
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+}
+
+.stat-card h3 {
+    font-size: 0.8rem;
+    color: #666;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.stat-card span {
+    font-size: 2rem;
+    font-weight: bold;
+    color: var(--primary-color);
+}
+
+/* Filtros */
+.filtros-container {
+    background: var(--light-color);
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    border: 1px solid #e9ecef;
+}
+
+.filtros-container h4 {
+    color: var(--primary-color);
+    margin-bottom: 20px;
+    font-size: 1.1rem;
+}
+
+.filtros-rapidos {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.filtros-rapidos .form-group {
+    margin-bottom: 0;
+}
+
+.filtro-ativo {
+    background: #e3f2fd !important;
+    border: 2px solid var(--primary-color) !important;
+}
+
+.resultados-info {
+    background: #e8f5e8;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    font-size: 0.9rem;
+    text-align: center;
+    border: 1px solid #d4edda;
+}
+
+/* Tabs */
+.tabs {
+    display: flex;
+    margin-bottom: 20px;
+    border-bottom: 3px solid #ddd;
+    background: var(--light-color);
+    border-radius: 10px 10px 0 0;
+    padding: 0 10px;
+}
+
+.tab-button {
+    background: none;
+    border: none;
+    padding: 15px 25px;
+    cursor: pointer;
+    color: #666;
+    border-bottom: 3px solid transparent;
+    width: auto;
+    margin-right: 5px;
+    font-weight: 600;
+    transition: all 0.3s;
+    border-radius: 8px 8px 0 0;
+}
+
+.tab-button.active {
+    color: var(--primary-color);
+    border-bottom-color: var(--primary-color);
+    background: white;
+}
+
+.tab-content {
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+/* Listas */
+.lista-container {
+    max-height: 500px;
+    overflow-y: auto;
+    padding: 10px;
+}
+
+.viatura-item, .turno-item, .abastecimento-item {
+    background: var(--light-color);
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 15px;
+    border-left: 5px solid var(--primary-color);
+    transition: all 0.3s;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.viatura-item:hover, .turno-item:hover, .abastecimento-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+}
+
+.viatura-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.prefixo {
+    background: var(--primary-color);
+    color: white;
+    padding: 8px 15px;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 0.9rem;
+}
+
+.status {
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-weight: bold;
+}
+
+.status-ativa {
+    background: #d4edda;
+    color: #155724;
+}
+
+.status-manutencao {
+    background: #f8d7da;
+    color: #721c24;
+}
+
+.status-finalizado {
+    background: #d1ecf1;
+    color: #0c5460;
+}
+
+.viatura-info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    font-size: 0.9rem;
+}
+
+.turno-info, .abastecimento-info {
+    font-size: 0.9rem;
+}
+
+.turno-info div, .abastecimento-info div {
+    margin-bottom: 8px;
+}
+
+.avaria {
+    background: #fff3cd;
+    padding: 12px;
+    border-radius: 8px;
+    margin-top: 12px;
+    font-size: 0.85rem;
+    border-left: 4px solid #ffc107;
+}
+
+.turno-data {
+    font-size: 0.8rem;
+    color: #666;
+    margin-bottom: 12px;
+    padding-bottom: 12px;
+    border-bottom: 2px dashed #ddd;
+}
+
+/* Grupos de Turno */
+.turno-group {
+    margin-bottom: 30px;
+}
+
+.turno-group-header {
+    background: var(--primary-color);
+    color: white;
+    padding: 15px 20px;
+    border-radius: 12px 12px 0 0;
+    font-weight: bold;
+    margin-bottom: 0;
+    font-size: 1.1rem;
+}
+
+.turno-group-content {
+    border: 3px solid var(--primary-color);
+    border-top: none;
+    border-radius: 0 0 12px 12px;
+    padding: 20px;
+    background: #f8f9fa;
+}
+
+/* Modal */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.5);
+    backdrop-filter: blur(5px);
+}
+
+.modal-content {
+    background-color: white;
+    margin: 5% auto;
+    padding: 30px;
+    border-radius: 20px;
+    width: 90%;
+    max-width: 600px;
+    position: relative;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+}
+
+.close {
+    position: absolute;
+    right: 20px;
+    top: 15px;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+    color: #aaa;
+}
+
+.close:hover {
+    color: #000;
+}
+
+.user-list {
+    max-height: 400px;
+    overflow-y: auto;
+    margin: 20px 0;
+}
+
+.btn-add-user {
+    background: linear-gradient(135deg, #28a745, #20c997);
+}
+
+/* Mensagens de Erro */
+.error-message {
+    color: var(--danger-color);
+    text-align: center;
+    margin-top: 15px;
+    padding: 12px;
+    background: #f8d7da;
+    border-radius: 8px;
+    border: 1px solid #f5c6cb;
+}
+
+.no-data {
+    text-align: center;
+    color: #666;
+    padding: 60px 20px;
+    font-style: italic;
+    font-size: 1.1rem;
+}
+
+/* Responsividade */
+@media (max-width: 1200px) {
+    .app-container {
+        grid-template-columns: 1fr 1fr;
+    }
+    
+    .relatorios-section {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 768px) {
+    body {
+        padding: 10px;
+    }
+    
+    .app-container {
+        grid-template-columns: 1fr;
+        padding: 20px;
+        gap: 20px;
+    }
+    
+    .form-section, .turno-section {
+        border-right: none;
+        border-bottom: 2px solid #f0f0f0;
+        padding-bottom: 30px;
+    }
+    
+    .stats {
+        grid-template-columns: 1fr;
+    }
+    
+    .viatura-info {
+        grid-template-columns: 1fr;
+    }
+    
+    .filtros-rapidos {
+        grid-template-columns: 1fr;
+    }
+    
+    .user-info {
+        position: static;
+        justify-content: center;
+        margin-bottom: 15px;
+    }
+    
+    .header-main h1 {
+        font-size: 1.8rem;
+    }
+    
+    .login-container {
+        padding: 30px 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .tabs {
+        flex-direction: column;
+    }
+    
+    .tab-button {
+        margin-right: 0;
+        margin-bottom: 5px;
+        border-radius: 8px;
+    }
+    
+    .viatura-header {
+        flex-direction: column;
+        gap: 10px;
+        align-items: flex-start;
+    }
+}
+
+/* Scrollbar Personalizada */
+.lista-container::-webkit-scrollbar {
+    width: 8px;
+}
+
+.lista-container::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 4px;
+}
+
+.lista-container::-webkit-scrollbar-thumb {
+    background: var(--primary-color);
+    border-radius: 4px;
+}
+
+.lista-container::-webkit-scrollbar-thumb:hover {
+    background: var(--secondary-color);
+}
+
+/* Animações */
+@keyframes fadeIn {
+    from { 
+        opacity: 0; 
+        transform: translateY(20px); 
+    }
+    to { 
+        opacity: 1; 
+        transform: translateY(0); 
+    }
+}
+
+.viatura-item, .turno-item, .abastecimento-item {
+    animation: fadeIn 0.4s ease-in-out;
+}
+
+@keyframes slideIn {
+    from { 
+        transform: translateX(-100%); 
+        opacity: 0; 
+    }
+    to { 
+        transform: translateX(0); 
+        opacity: 1; 
+    }
+}
+
+.login-container {
+    animation: slideIn 0.6s ease-out;
+}
